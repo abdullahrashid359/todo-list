@@ -3,9 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tackle</title>
+    <title>Tackl</title>
 </head>
 <body>
-    
+    <header>
+        <h1>TACKL</h1>
+    </header>
+
+    <div id="content">
+        <div id="sidebar">
+            <div id="sidebar-header">
+                <h2>Projects</h2>
+                <button id="new-project-btn">+ New</button>
+            </div>
+            
+            <div id="project-list"></div>
+        </div>
+
+        <div id="main">
+            <div id="main-header">
+                <h2 id="selected-project"></h2>
+                <button id="add-task-btn">+ Add Task</button>
+            </div>
+
+            <div id="todo-list"></div>
+        </div>
+    </div>
+
+    <dialog id="new-project-dlg">
+        <div class="form-header">
+                <h2>New Project</h2>
+                <button class="form-close-btn" id="new-project-form-close-btn" type="button">Close</button>
+        </div>
+
+        <form method="dialog" id="new-project-form">
+            <div>
+                <label for="project-title">Title</label>
+                <input type="text" name="project-title" id="project-title" required autofocus>
+            </div>
+
+            <button id="project-create-btn" type="submit">Create</button>
+        </form>
+    </dialog>
 </body>
 </html>

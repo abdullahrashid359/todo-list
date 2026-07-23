@@ -1,7 +1,7 @@
 export default class Project {
-    constructor(title, description = "", todos = []) {
+    constructor(title, todos = []) {
+        this.id = crypto.randomUUID();
         this.title = title;
-        this.description = description;
         this.todos = todos;
     }
 
@@ -16,10 +16,13 @@ export default class Project {
             this.todos.splice(index, 1);
     }
 
-    editDetails(property, updatedValue) {
-        if(property === "title" || property === "description")
-            this[property] = updatedValue;
-    }
+   updateTitle(title) {
+        this.title = title;
+   }
+
+   getTitle() {
+        return this.title;
+   }
 
     getAllTodos() {
         return this.todos;

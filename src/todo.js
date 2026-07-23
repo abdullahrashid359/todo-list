@@ -1,11 +1,10 @@
 export default class Todo {
-    constructor(title, description, dueDate, priority, notes = "", checkList = []) {
+    constructor(title, description, dueDate, priority, notes = "") {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
         this.notes = notes;
-        this.checkList = checkList;
         this.isCompleted = false;
     }
 
@@ -27,16 +26,5 @@ export default class Todo {
         }
 
         this[property] = updatedValue;
-    }
-
-    addToCheckList(subtask) {
-        this.checkList.push(subtask);
-    }
-
-    removeFromCheckList(subtask) {
-        const index = this.checkList.indexOf(subtask);
-        
-        if(index > -1)
-            this.checkList.splice(index, 1);
     }
 }
