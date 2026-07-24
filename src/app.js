@@ -1,12 +1,15 @@
 import Todo from "./todo.js";
 import ProjectManager from "./projectManager.js";
 import * as DomManager from "./domManager.js";
+import * as Storage from "./storage.js";
 
 const app = () => {
     const projectManager = new ProjectManager();
     const dom = DomManager;
+    const storage = Storage;
 
     const init = () => {
+        storage.load(projectManager);
         dom.renderProjectList(projectManager.getAllProjects());
         dom.renderSelectedProject(projectManager.getSelectedProject());
         dom.renderTodoList(projectManager.getSelectedProject().getAllTodos());
@@ -46,13 +49,14 @@ const app = () => {
                 projectManager.createProject(projectTitle.value);
             else {
                 editingProject.updateTitle(projectTitle.value);
-                dom.renderSelectedProject();
+                dom.renderSelectedProject(projectManager.getSelectedProject());
                 editingProject = null;
                 projectFormHeading.textContent = "New Project";
                 projectCreateBtn.textContent = "Create Project";
             }
             newProjectForm.reset();
             dom.renderProjectList(projectManager.getAllProjects())
+            storage.save(projectManager);
         }
 
         newProjectForm.addEventListener("submit", (event) => {
@@ -82,14 +86,17 @@ const app = () => {
 
             if(event.target.classList.contains("project-remove-btn")) {
                 projectManager.deleteProject(id);
+                storage.save(projectManager);
 
                 dom.renderProjectList(projectManager.getAllProjects());
                 dom.renderSelectedProject(projectManager.getSelectedProject());
                 dom.renderTodoList(projectManager.getSelectedProject().getAllTodos());
+    
                 return;
             }
 
             projectManager.changeSelectedProject(id);
+            storage.save(projectManager);
 
             dom.renderSelectedProject(projectManager.getSelectedProject());
             dom.renderTodoList(projectManager.getSelectedProject().getAllTodos());
@@ -142,6 +149,7 @@ const app = () => {
             }
             addTaskForm.reset();
             dom.renderTodoList(projectManager.getSelectedProject().getAllTodos());
+            storage.save(projectManager);
         }
 
         addTaskForm.addEventListener("submit", (event) => {
@@ -162,12 +170,14 @@ const app = () => {
             if(event.target.classList.contains("task-remove-btn")) {
                 selectedProject.removeTask(id);
                 dom.renderTodoList(selectedProject.getAllTodos());
+                storage.save(projectManager);
                 return;
             }
 
             if(event.target.classList.contains("task-checkbox")) {
                 task.toggleCompletion();
                 dom.renderTodoList(selectedProject.getAllTodos());
+                storage.save(projectManager);
                 return;
             }
 

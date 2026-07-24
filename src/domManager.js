@@ -3,8 +3,10 @@ const projectList = document.querySelector("#project-list");
 const selectedProject = document.querySelector("#selected-project");
 const todoList = document.querySelector("#todo-list");
 
+
 export const renderProjectList = (projects) => {
     projectList.textContent = "";
+    let index = 0;
 
     for (const project of projects) {
         const projectDiv = document.createElement("div");
@@ -21,12 +23,16 @@ export const renderProjectList = (projects) => {
         const editBtn = document.createElement("button");
         editBtn.classList.add("project-edit-btn");
         editBtn.textContent = "Edit";
+        buttonsDiv.append(editBtn);
 
-        const removeBtn = document.createElement("button");
-        removeBtn.classList.add("project-remove-btn");
-        removeBtn.textContent = "Remove";
+        if(index !== 0) {
+            const removeBtn = document.createElement("button");
+            removeBtn.classList.add("project-remove-btn");
+            removeBtn.textContent = "Remove";
+            buttonsDiv.append(removeBtn);
+        }
 
-        buttonsDiv.append(editBtn, removeBtn);
+         index++;
         projectDiv.append(projectTitle, buttonsDiv);
         projectList.append(projectDiv);
     }
@@ -34,6 +40,11 @@ export const renderProjectList = (projects) => {
 
 export const renderSelectedProject = (project) => {
     selectedProject.textContent = project.title;
+}
+
+const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric"});
 }
 
 export const renderTodoList = (tasks) => {
@@ -61,7 +72,7 @@ export const renderTodoList = (tasks) => {
 
         const taskDueDate = document.createElement("p");
         taskDueDate.classList.add("task-due-date");
-        taskDueDate.textContent = task.dueDate ? task.dueDate : "No due date";
+        taskDueDate.textContent = task.dueDate ? formatDate(task.dueDate) : "No due date";
 
         titleDateDiv.append(taskTitle, taskDueDate);
         leftDiv.append(taskCheckbox, titleDateDiv);

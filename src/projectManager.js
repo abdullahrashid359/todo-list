@@ -3,8 +3,6 @@ import Project from "./project.js";
 export default class ProjectManager {
     constructor() {
         this.projects = [];
-        this.projects.push(new Project("Default"));
-        this.selectedProject = this.projects[0];
     }
 
     findProjectIndex(id) {
@@ -22,19 +20,22 @@ export default class ProjectManager {
         return null;
     }
     
-    createProject(title) {
-        this.projects.push(new Project(title));
+    createProject(title, id = crypto.randomUUID()) {
+        const newProject = new Project(title, [], id);
+        this.projects.push(newProject);
+        return newProject;
     }
 
     deleteProject(id) {
         const index = this.findProjectIndex(id);
         
-        if(index > 0) {
-            if(this.selectedProject === this.projects[index])
-                this.selectedProject = this.projects[0];
+        if(index <= 0)
+            return;
+
+        if(this.selectedProject === this.projects[index])
+            this.selectedProject = this.projects[0];
             
-            this.projects.splice(index, 1);
-        }
+        this.projects.splice(index, 1);
     }
 
     getAllProjects() {
