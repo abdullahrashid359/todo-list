@@ -8,7 +8,7 @@ export default class ProjectManager {
     }
 
     findProjectIndex(id) {
-       const index = this.projects.findIndex(project => project.id === id);
+        const index = this.projects.findIndex(project => project.id === id);
         
         return index;
     }

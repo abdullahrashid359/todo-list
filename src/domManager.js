@@ -42,6 +42,7 @@ export const renderTodoList = (tasks) => {
     for (const task of tasks) {
         const taskDiv = document.createElement("div");
         taskDiv.classList.add("task-card");
+        taskDiv.dataset.id = task.id;
 
         const leftDiv = document.createElement("div");
         leftDiv.classList.add("task-left");
@@ -60,25 +61,16 @@ export const renderTodoList = (tasks) => {
 
         const taskDueDate = document.createElement("p");
         taskDueDate.classList.add("task-due-date");
-        taskDueDate.textContent = task.dueDate;
+        taskDueDate.textContent = task.dueDate ? task.dueDate : "No due date";
 
         titleDateDiv.append(taskTitle, taskDueDate);
         leftDiv.append(taskCheckbox, titleDateDiv);
-
-        const buttonsDiv = document.createElement("div");
-        buttonsDiv.classList.add("task-buttons");
-
-        const editBtn = document.createElement("button");
-        editBtn.classList.add("task-edit-btn");
-        editBtn.textContent = "Edit";
 
         const removeBtn = document.createElement("button");
         removeBtn.classList.add("task-remove-btn");
         removeBtn.textContent = "Remove";
 
-        buttonsDiv.append(editBtn, removeBtn);
-
-        taskDiv.append(leftDiv, buttonsDiv);
+        taskDiv.append(leftDiv, removeBtn);
         todoList.append(taskDiv);
     }
 }
