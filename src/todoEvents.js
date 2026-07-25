@@ -66,6 +66,9 @@ export function initTodoController(projectManager, dom, storage) {
         const removeBtn = event.target.closest(".task-remove-btn");
 
         if (removeBtn) {
+             if(!confirm("Are you sure you want to delete this task?")) 
+                return;
+            
             selectedProject.removeTask(id);
             dom.renderTodoList(selectedProject.getAllTodos());
             storage.save(projectManager);

@@ -69,6 +69,9 @@ export function initProjectController(projectManager, dom, storage) {
         }
 
         if (removeBtn) {
+            if(!confirm("Are you sure you want to delete this project?")) 
+                return;
+            
             projectManager.deleteProject(id);
             storage.save(projectManager);
 
