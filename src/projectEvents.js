@@ -37,7 +37,7 @@ export function initProjectController(projectManager, dom, storage) {
             projectCreateBtn.textContent = "Create Project";
         }
         newProjectForm.reset();
-        dom.renderProjectList(projectManager.getAllProjects())
+        dom.renderProjectList(projectManager.getAllProjects(), projectManager.getSelectedProject())
         storage.save(projectManager);
     }
 
@@ -54,8 +54,10 @@ export function initProjectController(projectManager, dom, storage) {
 
         const id = card.dataset.id;
         const project = projectManager.findProject(id);
+        const editBtn = event.target.closest(".project-edit-btn");
+        const removeBtn = event.target.closest(".project-remove-btn");
 
-        if (event.target.classList.contains("project-edit-btn")) {
+        if (editBtn) {
             editingProject = project;
 
             projectFormHeading.textContent = "Edit Project";
@@ -66,11 +68,11 @@ export function initProjectController(projectManager, dom, storage) {
             return;
         }
 
-        if (event.target.classList.contains("project-remove-btn")) {
+        if (removeBtn) {
             projectManager.deleteProject(id);
             storage.save(projectManager);
 
-            dom.renderProjectList(projectManager.getAllProjects());
+            dom.renderProjectList(projectManager.getAllProjects(),projectManager.getSelectedProject());
             dom.renderSelectedProject(projectManager.getSelectedProject());
             dom.renderTodoList(projectManager.getSelectedProject().getAllTodos());
 
@@ -80,6 +82,7 @@ export function initProjectController(projectManager, dom, storage) {
         projectManager.changeSelectedProject(id);
         storage.save(projectManager);
 
+        dom.renderProjectList(projectManager.getAllProjects(), projectManager.getSelectedProject());
         dom.renderSelectedProject(projectManager.getSelectedProject());
         dom.renderTodoList(projectManager.getSelectedProject().getAllTodos());
     });

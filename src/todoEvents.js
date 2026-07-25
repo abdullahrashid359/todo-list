@@ -63,8 +63,9 @@ export function initTodoController(projectManager, dom, storage) {
         const id = card.dataset.id;
         const selectedProject = projectManager.getSelectedProject();
         const task = selectedProject.findTodo(id);
+        const removeBtn = event.target.closest(".task-remove-btn");
 
-        if (event.target.classList.contains("task-remove-btn")) {
+        if (removeBtn) {
             selectedProject.removeTask(id);
             dom.renderTodoList(selectedProject.getAllTodos());
             storage.save(projectManager);

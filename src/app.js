@@ -9,7 +9,7 @@ const app = () => {
     const init = () => {
         Storage.load(projectManager);
 
-        DomManager.renderProjectList(projectManager.getAllProjects());
+        DomManager.renderProjectList(projectManager.getAllProjects(), projectManager.getSelectedProject());
         DomManager.renderSelectedProject(projectManager.getSelectedProject());
         DomManager.renderTodoList(projectManager.getSelectedProject().getAllTodos());
 
